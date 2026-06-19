@@ -1,0 +1,17 @@
+Vagrant.configure("2") do |config|
+    config.vm.box = "generic/alpine319"
+
+	config.ssh.forward_agent = true
+	config.ssh.insert_key = false
+
+	config.vm.synced_folder "./confs", "/shared-confs", create: true
+    config.vm.define "axcalletS" do |master|
+        master.vm.hostname = "axcalletS"
+        master.vm.network :private_network, ip: "192.168.56.110"
+        master.vm.provider :virtualbox do |vb|
+            vb.memory = "2048"
+            vb.cpus = 1
+        end
+        master.vm.provision "shell", path: "./scripts/k3s-controller.sh"
+    end
+end

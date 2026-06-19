@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-one
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-one
+  template:
+    metadata:
+      labels:
+        app: app-one
+    spec:
+      containers:
+      - name: app-one
+        image: paulbouwer/hello-kubernetes:1.10
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        env:
+        - name: MESSAGE
+          value: "Welcome to app-one, a simple space built to make your experience smooth, clear, and effortless from the very first click.At app-one, everything starts with simplicity—no clutter, no confusion, just what you need when you need it.We believe technology should feel natural, not overwhelming, so every detail here is designed with care and intention.Whether you are here to explore, manage your tasks, or discover new features, app-one is ready to support your journey.This is your starting point, a clean and welcoming gateway into a more organized digital experience.We value your time, which is why app-one is built to be fast, responsive, and easy to navigate.Every feature you see has been shaped to help you focus on what truly matters.No unnecessary steps, no distractions—just a straightforward path to your goals.app-one grows with you, adapting to your needs as you continue to use it.Security and trust are at the core of everything we build, so you can feel confident every time you return.We are constantly improving, refining, and listening to feedback to make your experience even better.This landing page is only the beginning of what app-one can offer you.Behind its simple design lies a powerful system ready to support your daily activities.You are now part of a space designed for clarity, comfort, and control.Take a moment to explore, discover, and see how effortless things can be.If you ever feel lost, everything here is built to guide you naturally forward.We’re glad to have you here, and we hope app-one becomes a place you return to often.Start when you’re ready—everything you need is already waiting for you."

@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-two
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app-two
+  template:
+    metadata:
+      labels:
+        app: app-two
+    spec:
+      containers:
+      - name: app-two
+        image: paulbouwer/hello-kubernetes:1.10
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        env:
+        - name: MESSAGE
+          value: "Welcome to app-two—WAIT—no, scratch that—WELCOME?? yes?? or maybe you already left?? app-two is loading but also not loading but also it is fully loaded in spirit. You are here now (probably), and that changes everything except when it doesn’t. Click anything. Or don’t. The buttons may or may not respond based on lunar alignment. We designed app-two to be simple, except it became complicated during testing and then we embraced it. Some features are stable. Others are still dreaming. They will wake up eventually. Error messages are just suggestions here. Please consider ignoring them politely. If something breaks, it might actually be a feature discovering itself for the first time. Welcome to your dashboard, which is currently rearranging itself to better reflect your emotional state. You may notice menus appearing behind other menus. This is intentional. Probably. app-two believes in freedom—so much freedom that it sometimes forgets structure exists. Your data is safe, unless it decides it wants to explore the world briefly. Nothing is random here. Except everything. Especially everything. We tried to add instructions, but they kept rewriting themselves into poems. If you feel confused, congratulations—you are using app-two correctly. Please enjoy your stay, or your departure, or your simultaneous stay-and-departure state. The system appreciates your presence and also your absence equally. app-two is not a product; it is an ongoing conversation with itself. Proceed gently. Or abruptly. The interface will try to keep up, but no promises."

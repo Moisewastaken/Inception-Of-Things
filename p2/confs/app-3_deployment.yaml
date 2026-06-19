@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-three
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-three
+  template:
+    metadata:
+      labels:
+        app: app-three
+    spec:
+      containers:
+      - name: app-three
+        image: paulbouwer/hello-kubernetes:1.10
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        env:
+        - name: MESSAGE
+          value: "Welcome, you are, to app-three. Hmm. Simple, it is said. Simple, it is not always felt.Begin here, you do. End, unknown the path is.A landing page, this is—but a doorway also, hmm yes.Find your way, you must. Or your way, finds you not.Buttons there are. Press them, you may. Consequences, they carry.Confusing it feels? Good. Learning, that is.Much polish, we did not add. Distraction, polish can become.Fast it runs… when the system agrees, hmm.Patience, required is. Impatience, not rewarded often.Errors appear, yes. Messages they are… or warnings… or riddles.Everything where expected it is not. Exactly as intended, hmm.Help you seek? Look again, you should. Closer. Always closer.Nothing hidden, everything hidden also. A paradox, yes.Control you feel you have. Real, that feeling is… sometimes.Explore, you will. Or circle in confusion, you might.No wrong path exists. Only paths, less understood.Welcome to app-three, you are. Stay, or leave, you may. But remember: the app watches not you… but your clicks it does, hmm."
